@@ -20,7 +20,7 @@ export class UserService {
    ){}
 
    async create(createUserDto: UserDto): Promise<User>{
-       const {email, password} = createUserDto;
+       const {matricula, nome, cpf, dataNasc, status, email, password} = createUserDto;
 
        const userExists = await this.userRepository.findOne({where: {email}});
        if(userExists){
@@ -31,8 +31,13 @@ export class UserService {
        const hashedPassword = await bcrypt.hash(password, salt);
 
        const user = this.userRepository.create({
-           email,
-           password: hashedPassword,
+            matricula,
+            nome,
+            cpf,
+            dataNasc,
+            status,
+            email,
+            password: hashedPassword,
        });
 
        try {

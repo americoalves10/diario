@@ -3,7 +3,12 @@ import { IsEmail, IsNotEmpty, MinLength } from "class-validator";
 
 export class UserDto{
 
-
+   matricula: string;
+   nome: string;
+   cpf: string;
+   dataNasc: Date;
+   status: string;
+   
    @IsNotEmpty({message:'O e-mail não pode ser vazio.'})
    @IsEmail({},{message:'forneça um e-mail válido.'})
    email: string;
